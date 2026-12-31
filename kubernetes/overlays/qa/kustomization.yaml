@@ -4,10 +4,12 @@ kind: Kustomization
 namespace: todo-qa
 
 resources:
-  - ../../base
+- ../../base
 
 images:
-  - name: umarkhan803/todo-frontend
-    newTag: latest
-  - name: umarkhan803/todo-backend
-    newTag: latest
+- name: umarkhan803/todo-backend
+  newName: umarkhan803/todo-backend
+  newTag: 7fa01517cabe5f6b0892d4deea6db7dc3ffde58b
+- name: umarkhan803/todo-frontend
+  newName: umarkhan803/todo-frontend
+  newTag: 7fa01517cabe5f6b0892d4deea6db7dc3ffde58b
