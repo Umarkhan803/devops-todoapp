@@ -103,7 +103,7 @@ jobs:
             ./backend
 
       - name: Scan Frontend Image
-        uses: aquasecurity/trivy-action@0.36.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: ${{ secrets.DOCKERHUB_USERNAME }}/todo-frontend:${{ github.sha }}
           format: table
@@ -113,7 +113,7 @@ jobs:
           severity: CRITICAL,HIGH
 
       - name: Scan Backend Image
-        uses: aquasecurity/trivy-action@0.36.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: ${{ secrets.DOCKERHUB_USERNAME }}/todo-backend:${{ github.sha }}
           format: table
