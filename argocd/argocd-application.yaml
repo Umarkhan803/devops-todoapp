@@ -9,7 +9,8 @@ spec:
   source:
     repoURL: https://github.com/Umarkhan803/devops-todoapp.git
     targetRevision: main
-    path: kubernetes
+    path: kubernetes/overlays/qa
+
 
   destination:
     server: https://kubernetes.default.svc
