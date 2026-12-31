@@ -1,38 +1,37 @@
 
-# ---------- Build / Dependency Stage ----------
-    FROM node:22-alpine AS dependencies
+# ---------- Dependency Stage ----------
+FROM node:22-alpine AS dependencies
 
-    WORKDIR /app
+WORKDIR /app
     
-    # Copy dependency manifests
-    COPY package.json package-lock.json ./
+COPY package.json package-lock.json ./
     
-    # Install production dependencies only
-    RUN npm ci --omit=dev
+RUN npm ci --omit=dev
     
     
-    # ---------- Production Stage ----------
-    FROM node:22-alpine AS production
+# ---------- Production Stage ----------
+FROM node:22-alpine AS production
     
-    WORKDIR /app
+WORKDIR /app
     
-    ENV NODE_ENV=production
+ENV NODE_ENV=production
     
-    # Install available Alpine security updates
-    RUN apk upgrade --no-cache
+    # Update Alpine packages
+ RUN apk upgrade --no-cache
     
-    # Copy production dependencies
-    COPY --from=dependencies /app/node_modules ./node_modules
+    # Create dedicated non-root user
+RUN addgroup -S nonroot \
+        && adduser -S nonroot -G nonroot
     
-    # Copy package information
-    COPY package.json ./
+    # Copy dependencies and application with correct ownership
+COPY --from=dependencies --chown=nonroot:nonroot /app/node_modules ./node_modules
+COPY --chown=nonroot:nonroot package.json ./
+COPY --chown=nonroot:nonroot . .
     
-    # Copy application source
-    COPY . .
+    # Switch to non-root user
+USER nonroot
     
-    # Application port
-    EXPOSE 5000
+EXPOSE 5000
     
-    # Start backend
-    CMD ["node", "index.js"]
+CMD ["node", "index.js"]
     
