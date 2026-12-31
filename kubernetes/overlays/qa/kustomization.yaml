@@ -9,7 +9,7 @@ resources:
 images:
 - name: umarkhan803/todo-backend
   newName: umarkhan803/todo-backend
-  newTag: 7fa01517cabe5f6b0892d4deea6db7dc3ffde58b
+  newTag: 5661f102a14a864acf225785155f3693bea6c77d
 - name: umarkhan803/todo-frontend
   newName: umarkhan803/todo-frontend
-  newTag: 7fa01517cabe5f6b0892d4deea6db7dc3ffde58b
+  newTag: 5661f102a14a864acf225785155f3693bea6c77d
