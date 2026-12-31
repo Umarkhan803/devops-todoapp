@@ -1,0 +1,25 @@
+# Dependencies
+node_modules
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Git files
+.git
+.gitignore
+
+# Logs
+*.log
+logs/
+
+# Testing and coverage
+coverage/
+
+# Local configuration
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
