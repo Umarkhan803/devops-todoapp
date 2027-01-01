@@ -28,7 +28,8 @@ const useStore = create((set, get) => ({
     try {
       const res = await axios.get(`${API_BASE}/todos`);
       if (res.status === 200) {
-        set({ todos: res.data ?? [] });
+        const list = Array.isArray(res.data) ? res.data : res.data?.todos;
+        set({ todos: Array.isArray(list) ? list : [] });
       }
     } catch (err) {
       toast.error(err.response?.data?.message || "Failed to load todos");

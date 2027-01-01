@@ -49,6 +49,7 @@ const Todo = () => {
   return (
     <div className="min-h-screen flex justify-center items-center bg-gradient-to-br from-slate-100 to-slate-200 p-4">
       <div className="w-full max-w-md">
+        <h1 className="text-2xl font-bold text-center mb-6">Todo App</h1>
         <form onSubmit={handleSubmit} className="flex gap-2 mb-6">
           <input
             type="text"
@@ -73,7 +74,7 @@ const Todo = () => {
           role="list"
           aria-label="Todo list"
         >
-          {todos.length === 0 ? (
+          {(Array.isArray(todos) ? todos : []).length === 0 ? (
             <p className="text-center text-slate-500 py-8">No todos yet. Add one above!</p>
           ) : (
             todos.map((todo) => (
