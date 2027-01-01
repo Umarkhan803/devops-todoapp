@@ -19,3 +19,9 @@ spec:
           ports:
             - containerPort: 5000
               name: backend
+          env:
+           - name: MONGO_URI
+             valueFrom:
+               secretKeyRef:
+                 name: backend-secrets
+                 key: mongo-uri
