@@ -19,6 +19,8 @@
     COPY --from=dependencies /app/node_modules ./node_modules
     COPY package.json index.js ./
     COPY --chown=node:node schema/ ./schema/
+    COPY --chown=node:node database/ ./database/
+
     # Non-root user (UID 1000 is "node")
     USER 1000:1000
     
