@@ -159,7 +159,7 @@ jobs:
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
-
+          git pull
           git add kubernetes/overlays/qa/
 
           if ! git diff --cached --quiet; then
@@ -238,7 +238,7 @@ jobs:
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
-
+          git pull
           git add kubernetes/overlays/prod/
 
           if ! git diff --cached --quiet; then
