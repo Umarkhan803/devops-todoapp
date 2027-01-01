@@ -5,6 +5,7 @@ sudo ss -tulpn | grep :3000
 <!-- argocd  commaned -->
 # port forward to argocd dshboard
 
+
 kubectl port-forward svc/argocd-server -n argocd 8081:443 --address 0.0.0.0
 # get the password
 kubectl -n argocd get secret argocd-initial-admin-secret \
