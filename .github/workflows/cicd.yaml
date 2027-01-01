@@ -238,10 +238,11 @@ jobs:
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
-          git pull
+          
           git add kubernetes/overlays/prod/
 
           if ! git diff --cached --quiet; then
             git commit -m "Promote $IMAGE_TAG to production"
+            git pull --rebase origin main
             git push origin HEAD:main
           fi
