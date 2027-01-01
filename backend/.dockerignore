@@ -1,25 +1,9 @@
-# Dependencies
 node_modules
-
-# Environment variables and secrets
+npm-debug.log
 .env
 .env.*
 !.env.example
-
-# Git files
 .git
 .gitignore
-
-# Logs
+coverage
 *.log
-logs/
-
-# Testing and coverage
-coverage/
-
-# Local configuration
-.vscode/
-.idea/
-
-# OS files
-.DS_Store
